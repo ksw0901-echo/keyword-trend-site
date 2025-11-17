@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>키워드 트렌드 보기</title>
+</head>
+<body>
+  <h2>🔍 키워드 트렌드 분석</h2>
+  <input id="keywordInput" placeholder="예: 감기약" />
+  <button onclick="checkTrend()">분석하기</button>
+
+  <div id="result" style="margin-top: 20px;"></div>
+
+  <script>
+    async function checkTrend() {
+      const keyword = document.getElementById("keywordInput").value;
+      if (!keyword) {
+        alert("키워드를 입력하세요!");
+        return;
+      }
+
+      const apiUrl = "https://script.google.com/macros/s/https://script.google.com/a/macros/echomarketing.co.kr/s/AKfycbwE1yhvBPLNBavjEWxFuO5JnSww9ix6QcWwPZRYthTo0rNMihvNy6dWmIiR8UIvMEIRCQ/exec/exec?keyword=" + encodeURIComponent(keyword);
+
+      try {
+        const response = await fetch(apiUrl);
+        const data = await response.json();
+
+        document.getElementById("result").innerHTML = `
+          <p><strong>${data.keyword}</strong>의 최근 7일 검색 추이</p>
+          <p>📈 오늘 검색량: ${data.today}</p>
+          <p>📊 7일 평균: ${data.average.toFixed(2)}</p>
+          <p><strong>${data.trend === "상승" ? "🔺 상승 중" : "🔻 하락 중"} (${data.diff})</strong></p>
+        `;
+      } catch (e) {
+        document.getElementById("result").innerText = "에러 발생: " + e;
+      }
+    }
+  </script>
+</body>
+</html>
